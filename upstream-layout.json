@@ -1,0 +1,114 @@
+{
+  "elf_needed": {
+    "antigravity": [
+      "ld-linux-x86-64.so.2",
+      "libX11.so.6",
+      "libXcomposite.so.1",
+      "libXdamage.so.1",
+      "libXext.so.6",
+      "libXfixes.so.3",
+      "libXrandr.so.2",
+      "libasound.so.2",
+      "libatk-1.0.so.0",
+      "libatk-bridge-2.0.so.0",
+      "libatspi.so.0",
+      "libc.so.6",
+      "libcairo.so.2",
+      "libcups.so.2",
+      "libdbus-1.so.3",
+      "libdl.so.2",
+      "libexpat.so.1",
+      "libffmpeg.so",
+      "libgbm.so.1",
+      "libgcc_s.so.1",
+      "libgio-2.0.so.0",
+      "libglib-2.0.so.0",
+      "libgobject-2.0.so.0",
+      "libgtk-3.so.0",
+      "libm.so.6",
+      "libnspr4.so",
+      "libnss3.so",
+      "libnssutil3.so",
+      "libpango-1.0.so.0",
+      "libpthread.so.0",
+      "libsmime3.so",
+      "libudev.so.1",
+      "libxcb.so.1",
+      "libxkbcommon.so.0"
+    ],
+    "chrome-sandbox": [
+      "libc.so.6",
+      "libpthread.so.0"
+    ],
+    "chrome_crashpad_handler": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libglib-2.0.so.0",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "libffmpeg.so": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "libvk_swiftshader.so": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "libvulkan.so.1": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libpthread.so.0"
+    ],
+    "resources/bin/language_server": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libdl.so.2",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libresolv.so.2",
+      "librt.so.1"
+    ]
+  },
+  "oauth_scheme": "antigravity",
+  "oauth_scheme_function": "function protocolSchemeFor(appName) {\n    return appName\n        .toLowerCase()\n        .replace(/[^a-z0-9]+/g, '-')\n        .replace(/^-|-$/g, '');\n}",
+  "resources_entries": [
+    "app-update.yml",
+    "app.asar",
+    "app.asar.unpacked",
+    "bin",
+    "default_app.asar"
+  ],
+  "root_entries": [
+    "LICENSE.electron.txt",
+    "LICENSES.chromium.html",
+    "antigravity",
+    "chrome-sandbox",
+    "chrome_100_percent.pak",
+    "chrome_200_percent.pak",
+    "chrome_crashpad_handler",
+    "icudtl.dat",
+    "libffmpeg.so",
+    "libvk_swiftshader.so",
+    "libvulkan.so.1",
+    "locales",
+    "resources",
+    "resources.pak",
+    "snapshot_blob.bin",
+    "v8_context_snapshot.bin",
+    "version",
+    "vk_swiftshader_icd.json"
+  ],
+  "updater_configuration": "provider: generic\nurl: https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/\nupdaterCacheDirName: antigravity-updater\n"
+}

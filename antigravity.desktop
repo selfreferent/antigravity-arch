@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Antigravity
+Comment=Google Antigravity desktop app
+Exec=/usr/bin/antigravity %U
+Icon=antigravity
+Type=Application
+Terminal=false
+Categories=Development;
+MimeType=x-scheme-handler/antigravity;
+StartupWMClass=Antigravity

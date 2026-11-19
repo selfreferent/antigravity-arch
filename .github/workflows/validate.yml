@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: 0BSD
+name: Validate packaging
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate:
+        type: boolean
+        default: false
+      revision:
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: artix
+            image: artixlinux/artixlinux:base-devel
+          - platform: arch
+            image: archlinux:base-devel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install build and validation tools
+        run: |
+          pacman -Syu --noconfirm --needed git python namcap curl zstd desktop-file-utils sudo
+          useradd --create-home builder
+          printf '%s\n' 'builder ALL=(root) NOPASSWD: /usr/bin/pacman' > /etc/sudoers.d/builder
+          chmod 440 /etc/sudoers.d/builder
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.candidate
+        with:
+          name: upstream-discovery
+          path: handoff
+      - name: Fast checks and scope
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          runuser -u builder -- git rev-parse --is-inside-work-tree
+          runuser -u builder -- python scripts/check-credentials.py absent
+          runuser -u builder -- scripts/validate.sh
+          if [ "$CANDIDATE" = true ]; then
+            runuser -u builder -- python scripts/automation.py candidate handoff/discovery.json
+            echo full=true >> "$GITHUB_OUTPUT"
+          else
+            runuser -u builder -- python scripts/validation-scope.py >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build, lint, and install
+        if: steps.scope.outputs.full == 'true'
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          runuser -u builder -- mkdir -p .cache
+          runuser -u builder -- env SRCDEST="$GITHUB_WORKSPACE/.cache" makepkg --syncdeps --noconfirm --verifysource
+          if [ "$CANDIDATE" = true ]; then
+            runuser -u builder -- scripts/validate.sh --full --workflow lint.json --package-path package.path
+            runuser -u builder -- python scripts/automation.py result "$PLATFORM" lint.json "validation-$PLATFORM.json"
+          else
+            runuser -u builder -- scripts/validate.sh --full --package-path package.path
+          fi
+          scripts/install-test.sh package.path
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.candidate
+        with:
+          name: validation-${{ matrix.platform }}
+          path: validation-${{ matrix.platform }}.json
+          retention-days: 1
+          if-no-files-found: error

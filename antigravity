@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+unset APPIMAGE
+# Use the unprivileged Chromium namespace sandbox.
+exec /usr/lib/antigravity/antigravity --disable-setuid-sandbox "$@"

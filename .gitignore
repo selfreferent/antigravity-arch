@@ -1,0 +1,8 @@
+/src/
+/pkg/
+/.cache/
+/Antigravity-*.tar.gz
+/*.pkg.tar.*
+/candidate.json
+/validated-update/
+__pycache__/

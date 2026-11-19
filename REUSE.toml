@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = ["PKGBUILD", ".SRCINFO", "README.md", "MAINTAINING.md", "REUSE.toml", ".gitignore", ".github/**", "scripts/**", "tests/**", "upstream.py", "upstream-layout.json", "antigravity", "antigravity.desktop"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 antigravity-arch contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = ["scripts/validation-scope.py", "tests/test_validation_scope.py", ".github/dependabot.yml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 chatgpt-official-arch contributors"
+SPDX-License-Identifier = "0BSD"
