@@ -21,7 +21,7 @@ optdepends=('git: Git workflows' 'libsecret: desktop credential storage'
             'libnotify: desktop notifications' 'openssh: SSH workspaces')
 _archive="Antigravity-${pkgver}-${_build}-linux-x64.tar.gz"
 source=('upstream.py' 'upstream-layout.json' 'antigravity' 'antigravity.desktop')
-sha256sums=('461470bf627dabd4ef1dfaa6acb5a70134d8d31f105b38a3cfa521295d50def7' '9ee3259dadd19910f0081f1ba405b8721b66572f2e75ef61b4ceb50267606a66' '99167652ceca1cc2da4981b6c3ee0e7d5cda60168f14eae244e8f1509cc29774' '7d0e72da66cbd3cf965616ee34388cb5824fa60c7e6f7b6e0958755b296be0c3')
+sha256sums=('bda00e65a71bfce2b96292eeef6ad990745c83735a3b5470738ab00c2c558701' '30333b30359c1cfeae435f22835a0a3505ae1add6a8914d5ed9c083c0c74c4b0' '99167652ceca1cc2da4981b6c3ee0e7d5cda60168f14eae244e8f1509cc29774' '7d0e72da66cbd3cf965616ee34388cb5824fa60c7e6f7b6e0958755b296be0c3')
 source_x86_64=("${_archive}::https://storage.googleapis.com/antigravity-public/antigravity-hub/${pkgver}-${_build}/linux-x64/Antigravity.tar.gz")
 sha256sums_x86_64=("${_sha256}")
 noextract=("${_archive}")

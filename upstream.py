@@ -129,17 +129,22 @@ def inspect_tree(root, version):
     if icon[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", icon[16:24]) != (512, 512):
         raise Review("vendor desktop icon is no longer a 512 × 512 PNG")
     elf = {}
+    symbol_versions = set()
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
         with path.open("rb") as file:
             if file.read(4) != b"\x7fELF":
                 continue
-        output = subprocess.check_output(["readelf", "-W", "-h", "-d", path], text=True,
+        output = subprocess.check_output(["readelf", "-W", "-h", "-d", "--version-info", path], text=True,
                                          env={**os.environ, "LC_ALL": "C"})
         if not re.search(r"^\s*Machine:\s+Advanced Micro Devices X86-64\s*$", output, re.M):
             raise Review(f"unexpected ELF architecture: {path.relative_to(root)}")
         elf[str(path.relative_to(root))] = sorted(set(re.findall(r"\(NEEDED\).*?\[([^\]]+)\]", output)))
+        # Version definitions describe what this ELF provides. Only the
+        # version-needs section describes dependencies on other libraries.
+        requirements = output.partition("Version needs section ")[2]
+        symbol_versions.update(re.findall(r"\bName: (\S+)\s+Flags:", requirements))
     main = files["dist/main.js"]
     protocol = re.search(rb"function protocolSchemeFor\(appName\) \{[^}]+\}",
                          files["dist/remote/signInReturn.js"])
@@ -151,6 +156,7 @@ def inspect_tree(root, version):
         "root_entries": sorted(path.name for path in root.iterdir()),
         "resources_entries": sorted(path.name for path in (root / "resources").iterdir()),
         "elf_needed": elf,
+        "elf_symbol_versions": sorted(symbol_versions),
         "oauth_scheme": scheme,
         "oauth_scheme_function": protocol.group().decode(),
         "updater_configuration": (root / "resources/app-update.yml").read_text(),
