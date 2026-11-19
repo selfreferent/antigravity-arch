@@ -37,5 +37,6 @@ package() {
     install -Dm644 "$srcdir/antigravity.desktop" "$pkgdir/usr/share/applications/antigravity.desktop"
     install -Dm644 "$work/icon.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/antigravity.png"
     # A root-owned package tree and Chromium's namespace sandbox protect the app.
-    rmdir "$work" || return 1
+    rm -- "$work/icon.png"
+    rmdir -- "$work"
 }
