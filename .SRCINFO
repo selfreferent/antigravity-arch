@@ -1,6 +1,6 @@
 pkgbase = antigravity-official-bin
 	pkgdesc = Google Antigravity desktop app packaged for Artix and Arch
-	pkgver = 2.33.0
+	pkgver = 2.38.0
 	pkgrel = 1
 	url = https://antigravity.google
 	arch = x86_64
@@ -38,9 +38,9 @@ pkgbase = antigravity-official-bin
 	optdepends = libsecret: desktop credential storage
 	optdepends = libnotify: desktop notifications
 	optdepends = openssh: SSH workspaces
-	provides = antigravity=2.33.0
+	provides = antigravity=2.38.0
 	conflicts = antigravity
-	noextract = Antigravity-2.33.0-4731201358004224-linux-x64.tar.gz
+	noextract = Antigravity-2.38.0-6251994718011392-linux-x64.tar.gz
 	options = !strip
 	options = !debug
 	source = upstream.py
@@ -51,7 +51,7 @@ pkgbase = antigravity-official-bin
 	sha256sums = 30333b30359c1cfeae435f22835a0a3505ae1add6a8914d5ed9c083c0c74c4b0
 	sha256sums = 44dd4a55ba0ed5587db2720827d21c7a21ca4b22c4a905685b77dee5e68502f7
 	sha256sums = 7d0e72da66cbd3cf965616ee34388cb5824fa60c7e6f7b6e0958755b296be0c3
-	source_x86_64 = Antigravity-2.33.0-4731201358004224-linux-x64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/2.33.0-4731201358004224/linux-x64/Antigravity.tar.gz
-	sha256sums_x86_64 = a73387b229c6b1f5288860731133c5b26e153340eaed96d865032cd8a8535050
+	source_x86_64 = Antigravity-2.38.0-6251994718011392-linux-x64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-6251994718011392/linux-x64/Antigravity.tar.gz
+	sha256sums_x86_64 = 09d3d563c25432fc64ab512514858abeb43c0b0535070e0ff16e72da07abc5c9
 
 pkgname = antigravity-official-bin
