@@ -15,7 +15,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-PAGE = "https://antigravity.google/download?platform=linux"
+PAGE = "https://antigravity.google/download/?platform=linux"
 CDN = "https://storage.googleapis.com/antigravity-public/antigravity-hub"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 BUILD = r"[1-9][0-9]{0,19}"
@@ -50,8 +50,9 @@ def discover(html):
 
 def fetch(url, dest, limit):
     subprocess.run(
-        ["curl", "--disable", "--fail", "--silent", "--show-error",
-         "--proto", "=https", "--connect-timeout", "15", "--max-time", "180",
+        ["curl", "--disable", "--fail", "--location", "--max-redirs", "5",
+         "--silent", "--show-error", "--proto", "=https", "--proto-redir", "=https",
+         "--connect-timeout", "15", "--max-time", "180",
          "--max-filesize", str(limit), "--output", dest, url],
         check=True,
     )

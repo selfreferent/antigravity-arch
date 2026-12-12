@@ -7,6 +7,24 @@ its SHA-256 and preserves Google's application binaries and bundled notices.
 
 ## Install
 
+### Option 1: Pacman repository (`sudo pacman -Syu`)
+
+Add the GitHub Releases repository to `/etc/pacman.conf`:
+
+```ini
+[antigravity-arch]
+SigLevel = Optional TrustAll
+Server = https://github.com/selfreferent/antigravity-arch/releases/download/pacman-repo
+```
+
+Then sync and install:
+
+```sh
+sudo pacman -Syu antigravity-official-bin
+```
+
+### Option 2: Build locally with `makepkg`
+
 Install `base-devel`, `git`, and `python` with your system package manager.
 Build as a regular user.
 
