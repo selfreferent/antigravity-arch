@@ -2,7 +2,7 @@
 # Maintainer: selfreferent
 pkgname=antigravity-official-bin
 pkgver=2.42.0
-pkgrel=1
+pkgrel=2
 _build=6194469217894400
 _sha256=3d676365baf5620584ddd81e14f25b62d6886f8dd75305ec06d2827cbf8987b2
 pkgdesc='Google Antigravity desktop app packaged for Artix and Arch'

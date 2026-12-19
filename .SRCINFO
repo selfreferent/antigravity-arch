@@ -1,7 +1,7 @@
 pkgbase = antigravity-official-bin
 	pkgdesc = Google Antigravity desktop app packaged for Artix and Arch
 	pkgver = 2.42.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://antigravity.google
 	arch = x86_64
 	license = unknown
