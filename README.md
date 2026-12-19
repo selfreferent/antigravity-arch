@@ -60,7 +60,6 @@ Keep the previous package file for rollback.
 
 Remove the package with `sudo pacman -R antigravity-official-bin`. To roll back,
 quit the app and install the retained package with `sudo pacman -U /path/to/previous.pkg.tar.zst`.
-Pacman leaves home directory profiles and workspaces in place.
 
 The repository-owned packaging code is [0BSD](LICENSE). Google supplies the
 application and its third-party notices under their respective terms.
