@@ -42,6 +42,11 @@ def compare(package, expected):
                 raise ValueError(f"unexpected package member: {member.name}")
             with archive.extractfile(member) as file:
                 actual[member.name] = (hashlib.file_digest(file, "sha256").hexdigest(), member.mode)
+        # tarfile stops at the TAR end marker, potentially before
+        # zstd has finished writing trailing archive padding.
+        # Drain the remaining stream before closing the pipe.
+        while decompressor.stdout.read(1024 * 1024):
+            pass
     if decompressor.returncode:
         raise subprocess.CalledProcessError(decompressor.returncode, decompressor.args)
     payload = {name.removeprefix(prefix): details for name, details in actual.items()
@@ -66,7 +71,7 @@ def main():
     cache = Path(".cache").resolve()
     cache.mkdir(exist_ok=True)
     env = dict(os.environ, SRCDEST=str(cache), LC_ALL="C", PKGEXT=".pkg.tar.zst")
-    run("makepkg", "--verifysource", env=env)
+    run("makepkg", "--verifysource", "--force", env=env)
     run("makepkg", "--force", "--cleanbuild", env=env)
     package = Path(run("makepkg", "--packagelist", env=env, capture_output=True, text=True).stdout.strip())
     fields = upstream.recipe_values(Path("PKGBUILD").read_text())

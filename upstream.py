@@ -168,7 +168,7 @@ def inspect_tree(root, version):
 def stage(archive, version, baseline, dest):
     root = unpack(archive, dest)
     for name in (
-        "antigravity", "chrome-sandbox", "chrome_crashpad_handler",
+        "antigravity-app", "chrome-sandbox", "chrome_crashpad_handler",
         "resources/app.asar", "resources/bin/language_server",
         "resources/app-update.yml", "LICENSE.electron.txt", "LICENSES.chromium.html",
     ):

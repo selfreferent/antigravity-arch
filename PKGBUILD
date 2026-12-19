@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: 0BSD
 # Maintainer: selfreferent
 pkgname=antigravity-official-bin
-pkgver=2.41.2
+pkgver=2.42.0
 pkgrel=1
-_build=6477684595884032
-_sha256=bc92064975789aae9fed305cc466351fc94b77a037eab8d7fd87d1111d75dd8e
+_build=6194469217894400
+_sha256=3d676365baf5620584ddd81e14f25b62d6886f8dd75305ec06d2827cbf8987b2
 pkgdesc='Google Antigravity desktop app packaged for Artix and Arch'
 arch=('x86_64')
 url='https://antigravity.google'
@@ -22,7 +22,7 @@ optdepends=('git: Git workflows' 'nodejs: standalone bundled browser helper scri
             'libnotify: desktop notifications' 'openssh: SSH workspaces')
 _archive="Antigravity-${pkgver}-${_build}-linux-x64.tar.gz"
 source=('upstream.py' 'upstream-layout.json' 'antigravity' 'antigravity.desktop')
-sha256sums=('ea968a105fc8caf1c7ad861159da7fa340e0cc2f73512a857f44dffe6a6b1f22' '30333b30359c1cfeae435f22835a0a3505ae1add6a8914d5ed9c083c0c74c4b0' '44dd4a55ba0ed5587db2720827d21c7a21ca4b22c4a905685b77dee5e68502f7' '7d0e72da66cbd3cf965616ee34388cb5824fa60c7e6f7b6e0958755b296be0c3')
+sha256sums=('7ccbfe5d8b5e5a931d9ab2e906484f976b7a23e219fb03df03588f17d87bf0a4' '8857ac94fa9944ce3897bdffd26acc4b1a543b58057d849b5eddb04978253822' 'ec0e881593de88b34a9823aa8f2709feeca4d96d432a17256838851be989cfc7' '7d0e72da66cbd3cf965616ee34388cb5824fa60c7e6f7b6e0958755b296be0c3')
 source_x86_64=("${_archive}::https://storage.googleapis.com/antigravity-public/antigravity-hub/${pkgver}-${_build}/linux-x64/Antigravity.tar.gz")
 sha256sums_x86_64=("${_sha256}")
 noextract=("${_archive}")
