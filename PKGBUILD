@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: 0BSD
 # Maintainer: selfreferent
 pkgname=antigravity-official-bin
-pkgver=2.40.0
+pkgver=2.41.2
 pkgrel=1
-_build=5902526466359296
-_sha256=882cc0a539c703a7c568af7d57975cb66e4977df19843a90b0058829feb6866a
+_build=6477684595884032
+_sha256=bc92064975789aae9fed305cc466351fc94b77a037eab8d7fd87d1111d75dd8e
 pkgdesc='Google Antigravity desktop app packaged for Artix and Arch'
 arch=('x86_64')
 url='https://antigravity.google'
