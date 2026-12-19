@@ -1,6 +1,6 @@
 {
   "elf_needed": {
-    "antigravity": [
+    "antigravity-app": [
       "ld-linux-x86-64.so.2",
       "libX11.so.6",
       "libXcomposite.so.1",
@@ -139,7 +139,7 @@
   "root_entries": [
     "LICENSE.electron.txt",
     "LICENSES.chromium.html",
-    "antigravity",
+    "antigravity-app",
     "chrome-sandbox",
     "chrome_100_percent.pak",
     "chrome_200_percent.pak",

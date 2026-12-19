@@ -93,7 +93,7 @@ class UpstreamTests(unittest.TestCase):
                 self.unpack(entries)
 
     def test_dependency_drift_requires_review(self):
-        names = ("antigravity", "chrome-sandbox", "chrome_crashpad_handler",
+        names = ("antigravity-app", "chrome-sandbox", "chrome_crashpad_handler",
                  "resources/app.asar", "resources/bin/language_server",
                  "resources/app-update.yml", "LICENSE.electron.txt", "LICENSES.chromium.html")
         with tempfile.TemporaryDirectory() as tmp:
@@ -104,8 +104,8 @@ class UpstreamTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch()
             baseline = root / "baseline.json"
-            baseline.write_text(json.dumps({"elf_needed": {"antigravity": ["libc.so.6"]}}))
-            changed = {"elf_needed": {"antigravity": ["libc.so.6", "libnew.so.1"]}}
+            baseline.write_text(json.dumps({"elf_needed": {"antigravity-app": ["libc.so.6"]}}))
+            changed = {"elf_needed": {"antigravity-app": ["libc.so.6", "libnew.so.1"]}}
             with patch.object(upstream, "unpack", return_value=app):
                 with patch.object(upstream, "inspect_tree", return_value=(changed, b"icon")):
                     with self.assertRaisesRegex(upstream.Review, "elf_needed"):
