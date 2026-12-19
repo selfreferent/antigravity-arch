@@ -36,3 +36,27 @@ Test the callback association using a fixture URL and omit OAuth codes or
 account information from logs. Before a potentially incompatible upgrade,
 back up your Antigravity configuration and retain the previous pacman package.
 Review `git diff --check` before publishing.
+
+## Publishing signed releases
+
+The publication workflow builds once and tests that package in fresh Arch
+and Artix containers. Only after both installs pass does the `pacman-signing`
+environment use `PACMAN_SIGNING_SUBKEY` and `PACMAN_SIGNING_PASSPHRASE`.
+Restrict that environment to the protected main branch. Keep the primary
+secret key out of Actions.
+
+If an upload fails, use **Re-run failed jobs** on that run within seven days.
+The publish job reuses the signed artifact, checks the digests of any existing
+package and signature, and uploads missing assets before replacing the databases.
+During database replacement a client might see a signature mismatch. Retry
+after publication finishes. If the artifact expires, the main branch advances,
+or bytes conflict, prepare a new release with an increased `pkgrel` and
+regenerate `.SRCINFO`. Retain previous packages for clients using older databases.
+
+Before signing subkey expiry, issue a replacement under the same primary key.
+Update the checked-in public certificate, workflow signer fingerprint and
+environment secrets together. Have users import the updated certificate with
+`sudo pacman-key --add keys/antigravity-repository-public.asc` before switching.
+On suspected key compromise, suspend publication, revoke the affected key,
+and distribute the revocation and replacement certificate independently.
+A new primary key requires fresh fingerprint verification and local signing.

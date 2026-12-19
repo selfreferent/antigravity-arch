@@ -75,6 +75,8 @@ def asar_files(path, *paths):
         for name in paths:
             entry = index
             for part in name.split("/"):
+                if part not in entry["files"]:
+                    raise Review(f"ASAR lacks required file: {name}")
                 entry = entry["files"][part]
             size, offset = entry["size"], int(entry["offset"])
             start = 8 + header + offset
@@ -173,7 +175,7 @@ def stage(archive, version, baseline, dest):
         "resources/app-update.yml", "LICENSE.electron.txt", "LICENSES.chromium.html",
     ):
         if not (root / name).is_file():
-            raise ValueError(f"archive lacks required file: {name}")
+            raise Review(f"archive lacks required file: {name}")
     facts, icon = inspect_tree(root, version)
     expected = json.loads(baseline.read_text())
     changes = [field for field in facts if facts[field] != expected[field]]

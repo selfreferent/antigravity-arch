@@ -52,8 +52,34 @@ jobs:
           path: repo/*.pkg.tar.zst
           retention-days: 1
           if-no-files-found: error
-  sign:
+  install:
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [archlinux:base-devel, artixlinux/artixlinux:base-devel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: ${{ matrix.image }}
+    steps:
+      - run: pacman -Syu --noconfirm --needed git desktop-file-utils
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unsigned-package
+          path: repo
+      - name: Test the exact package before signing
+        shell: bash
+        run: |
+          shopt -s nullglob
+          packages=(repo/*.pkg.tar.zst)
+          test "${#packages[@]}" -eq 1
+          printf '%s\n' "${packages[0]}" > package.path
+          scripts/install-test.sh package.path
+  sign:
+    needs: install
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: pacman-signing
@@ -109,7 +135,7 @@ jobs:
         with:
           name: signed-pacman-repo
           path: repo/
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error
   publish:
     needs: sign
@@ -126,21 +152,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          set -euo pipefail
+          head="$(gh api "repos/$GH_REPO/commits/main" --jq .sha)"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Refusing to publish an outdated revision." >&2
+            exit 1
+          fi
           if ! gh release view pacman-repo >/dev/null 2>&1; then
             gh release create pacman-repo \
               --title "Pacman Repository (x86_64)" \
               --notes "Rolling Arch/Artix pacman repository for antigravity-official-bin."
           fi
-          # Retain older packages for clients holding older databases.
-          assets="$(gh release view pacman-repo --json assets --jq '.assets[].name')" || exit 1
-          for pkg in repo/*.pkg.tar.zst; do
-            asset="$(basename "$pkg")"
-            if grep -Fxq "$asset" <<< "$assets"; then
-              echo "Refusing to overwrite existing package: $asset" >&2
-              echo "Increment pkgrel before publishing again." >&2
+          # A retry may resume only from the same signed artifact.
+          assets="$(gh release view pacman-repo --json assets)"
+          missing=()
+          for file in repo/*.pkg.tar.zst repo/*.pkg.tar.zst.sig; do
+            name="$(basename "$file")"
+            remote="$(jq -r --arg name "$name" '.assets[] | select(.name == $name) | (.digest // "unknown")' <<< "$assets")"
+            if [[ -z "$remote" ]]; then
+              missing+=("$file")
+            elif [[ "$remote" != "sha256:$(sha256sum "$file" | cut -d' ' -f1)" ]]; then
+              echo "Existing $name differs. Retry the original publish job or increment pkgrel." >&2
               exit 1
             fi
           done
-          gh release upload pacman-repo repo/*.pkg.tar.zst repo/*.pkg.tar.zst.sig
+          if (( ${#missing[@]} )); then
+            gh release upload pacman-repo "${missing[@]}"
+          fi
           gh release upload pacman-repo repo/antigravity-arch.files* --clobber
           gh release upload pacman-repo repo/antigravity-arch.db* --clobber

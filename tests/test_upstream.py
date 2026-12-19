@@ -92,6 +92,24 @@ class UpstreamTests(unittest.TestCase):
             with self.subTest(entries=entries), self.assertRaises(ValueError):
                 self.unpack(entries)
 
+    def test_renamed_launcher_reports_review_without_writing_recipe(self):
+        def fetch(url, dest, limit):
+            dest.write_text(self.link(version="3.0.0") if url == upstream.PAGE else "fixture")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "PKGBUILD").write_text(self.recipe)
+            (root / "renamed-app").touch()
+            report = root / "report.json"
+            with (patch.object(upstream, "ROOT", root),
+                  patch.object(upstream, "fetch", fetch),
+                  patch.object(upstream, "unpack", return_value=root)):
+                upstream.check(update=True, workflow=True, report_path=report)
+            result = json.loads(report.read_text())
+            self.assertEqual(result["outcome"], "requires_review")
+            self.assertEqual(result["findings"], ["archive lacks required file: antigravity-app"])
+            self.assertEqual((root / "PKGBUILD").read_text(), self.recipe)
+
     def test_dependency_drift_requires_review(self):
         names = ("antigravity-app", "chrome-sandbox", "chrome_crashpad_handler",
                  "resources/app.asar", "resources/bin/language_server",

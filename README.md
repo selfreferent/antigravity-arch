@@ -1,7 +1,7 @@
 # Google Antigravity for Artix and Arch
 
 Unofficial x86-64 packaging for Google's standalone Antigravity desktop app.
-Build the package locally from the versioned Linux download. The recipe verifies
+Use the signed repository or build locally from Google's Linux download. The recipe verifies
 its SHA-256 and preserves Google's application binaries and bundled notices.
 [Google Antigravity downloads](https://antigravity.google/download?platform=linux)
 
@@ -9,11 +9,27 @@ its SHA-256 and preserves Google's application binaries and bundled notices.
 
 ### Option 1: Pacman repository (`sudo pacman -Syu`)
 
-Add the GitHub Releases repository to `/etc/pacman.conf`:
+From a checkout, inspect the signing certificate before granting it trust.
+
+```sh
+gpg --show-keys --fingerprint keys/antigravity-repository-public.asc
+```
+
+Confirm the primary fingerprint `A94DA2841C4D40E2B39B82806CF990D1962C8199`
+with the maintainer through an independent channel. Only continue if it matches.
+Pacman's keyring is system-wide, so trust extends beyond this repository.
+
+```sh
+sudo pacman-key --add keys/antigravity-repository-public.asc
+sudo pacman-key --lsign-key A94DA2841C4D40E2B39B82806CF990D1962C8199
+```
+
+Add this entry once at the end of `/etc/pacman.conf`. If the repository is
+already configured, update its signature policy in place.
 
 ```ini
 [antigravity-arch]
-SigLevel = Optional TrustAll
+SigLevel = Required TrustedOnly
 Server = https://github.com/selfreferent/antigravity-arch/releases/download/pacman-repo
 ```
 
@@ -52,7 +68,11 @@ Antigravity in your desktop's application association settings.
 
 ## Update and remove
 
-Check for a release with `scripts/check-upstream.sh`. An exit status of `0`
+For repository installations, run `sudo pacman -Syu` and restart the app.
+If signature verification fails, stop and check for key updates or a publication
+in progress. Keep verification enabled.
+
+For local builds, check for a release with `scripts/check-upstream.sh`. An exit status of `0`
 means current, `10` means a candidate is available, and `1` means the check failed.
 After an update is merged, pull with `git pull --ff-only`, rebuild with `makepkg -sf`,
 quit the app, then install with `sudo pacman -U "$(makepkg --packagelist)"`.
